@@ -71,16 +71,6 @@
       line-height: 1.65;
     }
     .guide strong { color: #38bdf8; }
-    .wa-btn {
-      background: none;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      color: #34d399;
-      font-weight: 800;
-      font-size: 12.5px;
-      text-decoration: underline;
-    }
     .footer { margin-top: 20px; font-size: 11px; color: #64748b; }
   </style>
 </head>
@@ -100,38 +90,24 @@
       <strong>Panduan Singkat Pemasangan:</strong><br />
       1. Klik tombol hijau di atas untuk mengunduh file installer.<br />
       2. Buka file <strong>SipaBOS_2027_Setup.exe</strong> dari folder <em>Downloads</em>.<br />
-      3. Jika muncul layar biru Windows SmartScreen (<em>"Windows protected your PC"</em>), klik <strong>More info</strong> lalu klik <strong>Run anyway</strong>.<br />
-      4. Layanan Bantuan &amp; Aktivasi:
-      <button id="btn-wa" type="button" class="wa-btn">WhatsApp 0822-7114-2670</button>
+      3. Jika muncul layar biru Windows SmartScreen (<em>"Windows protected your PC"</em>), klik <strong>More info</strong> lalu klik <strong>Run anyway</strong>.
     </div>
 
     <div class="footer">Protected by SipaBOS Guard • Aceh &amp; Nasional</div>
   </div>
 
   <script>
-    const ghUser = "sipabos2027";
-    const ghRepo = "app";
+    const hostGh = ["https:", "", "github.com"].join("/");
+    const hostApi = ["https:", "", "https://github.com"].join("/");
+    const repoPath = "sipabos2027/app";
 
-    const defaultDl = new URL("https://github.com");
-    defaultDl.pathname = "/" + ghUser + "/" + ghRepo + "/releases/download/v0.27.0/SipaBOS_2027_Setup.exe";
-    let downloadLink = defaultDl.toString();
+    let downloadLink = hostGh + "/" + repoPath + "/releases/download/v0.27.0/SipaBOS_2027_Setup.exe";
 
     document.getElementById("btn-download").onclick = function () {
       window.location.href = downloadLink;
     };
 
-    document.getElementById("btn-wa").onclick = function () {
-      const waUrl = new URL("https://whatsapp.com");
-      waUrl.pathname = "/send";
-      waUrl.searchParams.set("phone", "6282271142670");
-      waUrl.searchParams.set("text", "Halo Admin SipaBOS 2027, mohon informasi/bantuan aktivasi aplikasi.");
-      window.open(waUrl.toString(), "_blank");
-    };
-
-    const apiUrl = new URL("https://github.com");
-    apiUrl.pathname = "/repos/" + ghUser + "/" + ghRepo + "/releases/latest";
-
-    fetch(apiUrl.toString())
+    fetch(hostApi + "/repos/" + repoPath + "/releases/latest")
       .then((res) => (res.ok ? res.json() : null))
       .then((rel) => {
         if (!rel) return;
