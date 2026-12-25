@@ -7,7 +7,7 @@
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230284c7'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='white'%3ES%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230284c7'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='34' fill='white'%3ES%3C/text%3E%3C/svg%3E"
   />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -45,11 +45,12 @@
     h1 { font-size: 30px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 8px; }
     p.sub { color: #94a3b8; font-size: 14px; line-height: 1.6; margin-bottom: 26px; }
     .btn {
-      display: inline-block;
+      display: block;
       width: 100%;
+      border: none;
+      cursor: pointer;
       background: linear-gradient(135deg, #0284c7, #10b981);
       color: #ffffff;
-      text-decoration: none;
       font-weight: 800;
       font-size: 15px;
       padding: 15px 24px;
@@ -70,12 +71,16 @@
       line-height: 1.65;
     }
     .guide strong { color: #38bdf8; }
-    .wa-link {
+    .wa-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
       color: #34d399;
       font-weight: 800;
-      text-decoration: none;
+      font-size: 12.5px;
+      text-decoration: underline;
     }
-    .wa-link:hover { text-decoration: underline; }
     .footer { margin-top: 20px; font-size: 11px; color: #64748b; }
   </style>
 </head>
@@ -87,13 +92,9 @@
       Sistem Pelaporan, Pembukuan &amp; Penyusunan SPJ Dana BOSP Terintegrasi ARKAS.
     </p>
 
-    <a
-      id="btn-download"
-      class="btn"
-      href="https://github.com/alyanajwa/sipabos-releases/releases/download/v0.27.0/SipaBOS_2027_Setup.exe"
-    >
+    <button id="btn-download" type="button" class="btn">
       Unduh Installer SipaBOS 2027 (.EXE)
-    </a>
+    </button>
 
     <div class="guide">
       <strong>Panduan Singkat Pemasangan:</strong><br />
@@ -101,28 +102,33 @@
       2. Buka file <strong>SipaBOS_2027_Setup.exe</strong> dari folder <em>Downloads</em>.<br />
       3. Jika muncul layar biru Windows SmartScreen (<em>"Windows protected your PC"</em>), klik <strong>More info</strong> lalu klik <strong>Run anyway</strong>.<br />
       4. Layanan Bantuan &amp; Aktivasi:
-      <a
-        class="wa-link"
-        href="https://whatsapp.com."
-        target="_blank"
-        rel="noreferrer"
-      >
-        WhatsApp 0822-7114-2670
-      </a>
+      <button id="btn-wa" type="button" class="wa-btn">WhatsApp 0822-7114-2670</button>
     </div>
 
     <div class="footer">Protected by SipaBOS Guard • Aceh &amp; Nasional</div>
   </div>
 
   <script>
-    fetch("https://github.com")
-      .then((res) => res.ok ? res.json() : null)
+    const ghUser = "alyanajwa";
+    const ghRepo = "sipabos-releases";
+    let downloadLink =
+      "https://github.com" + ghUser + "/" + ghRepo + "/releases/download/v0.27.0/SipaBOS_2027_Setup.exe";
+
+    document.getElementById("btn-download").onclick = function () {
+      window.location.href = downloadLink;
+    };
+
+    document.getElementById("btn-wa").onclick = function () {
+      const msg = encodeURIComponent("Halo Admin SipaBOS 2027, mohon informasi/bantuan aktivasi aplikasi.");
+      window.open("https://whatsapp.com" + msg, "_blank");
+    };
+
+    fetch("https://github.com" + ghUser + "/" + ghRepo + "/releases/latest")
+      .then((res) => (res.ok ? res.json() : null))
       .then((rel) => {
         if (!rel) return;
         const exe = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe"));
-        if (exe && exe.browser_download_url) {
-          document.getElementById("btn-download").href = exe.browser_download_url;
-        }
+        if (exe && exe.browser_download_url) downloadLink = exe.browser_download_url;
         if (rel.tag_name) {
           document.getElementById("version-badge").textContent =
             "VERSI RESMI " + rel.tag_name + " • WINDOWS 10 / 11 (64-BIT)";
